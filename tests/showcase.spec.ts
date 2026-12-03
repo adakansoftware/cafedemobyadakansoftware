@@ -50,6 +50,9 @@ test('location opens the representative district without placeholder text', asyn
 test('all routes load and the menu link returns to the menu', async ({ page }, testInfo) => {
   const errors: string[] = []
   page.on('pageerror', (error) => errors.push(error.message))
+  page.on('console', (message) => {
+    if (message.type() === 'error') errors.push(message.text())
+  })
   for (const route of ['/', '/hakkimizda', '/konum', '/iletisim']) {
     const response = await page.goto(route)
     expect(response?.status()).toBe(200)

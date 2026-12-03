@@ -8,11 +8,10 @@ const bricolage = Bricolage_Grotesque({ subsets: ['latin', 'latin-ext'], variabl
 export const metadata: Metadata = {
   title: 'Adakan Kafe — Menü',
   description: 'Adakan Kafe menüsü, günün akışı ve ziyaret bilgileri.',
-  generator: 'v0.app',
 }
 
 export const viewport: Viewport = { colorScheme: 'light', themeColor: '#f04432', width: 'device-width', initialScale: 1 }
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="tr" className="bg-background"><body className={`${bricolage.variable} font-sans antialiased`}>{children}{process.env.NODE_ENV === 'production' && <Analytics />}</body></html>
+  return <html lang="tr" className="bg-background"><body className={`${bricolage.variable} font-sans antialiased`}>{children}{process.env.NODE_ENV === 'production' && process.env.ENABLE_VERCEL_ANALYTICS === 'true' && <Analytics />}</body></html>
 }
