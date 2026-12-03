@@ -22,7 +22,7 @@ body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(
 a { color: inherit; text-decoration: none; }
 button { font: inherit; }
 :focus-visible { outline: 3px solid var(--tomato); outline-offset: 4px; }
-.site-header { height: 76px; display: flex; align-items: center; justify-content: space-between; padding: 0 5vw; background: var(--paper); }
+.site-header { height: 76px; display: flex; align-items: center; justify-content: space-between; padding: 0 5vw; background: var(--paper); color: var(--ink); }
 .wordmark { font-size: 24px; font-weight: 900; letter-spacing: -1.5px; }
 .wordmark span { font-size: 10px; vertical-align: top; margin-left: 3px; }
 .desktop-nav { display: flex; align-items: center; gap: clamp(16px, 3vw, 48px); }
@@ -145,9 +145,17 @@ button { font: inherit; }
   .receipt-intro h2 { font-size: 86px; }
   .receipt { width: min(100%, 340px); justify-self: center; }
   .site-footer { align-items: flex-start; flex-direction: column; gap: 8px; padding: 28px 20px 88px; }
-  .mobile-nav { position: fixed; z-index: 10; inset: auto 0 0; min-height: 68px; display: grid; grid-template-columns: repeat(3,1fr); background: var(--paper); border-top: 1px solid #d7d3c8; padding-bottom: env(safe-area-inset-bottom); }
-  .mobile-nav a { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 1px; min-height: 60px; font-size: 12px; font-weight: 700; }
+  .mobile-nav { position: fixed; z-index: 10; inset: auto 0 0; min-height: 68px; display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); background: var(--paper); color: var(--ink); border-top: 1px solid #d7d3c8; padding-bottom: env(safe-area-inset-bottom); }
+  .mobile-nav a { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 1px; min-height: 60px; font-size: clamp(10px, 2.8vw, 12px); font-weight: 700; }
   .mobile-nav a span { font-size: 19px; line-height: 1.1; }
+  .info-hero { padding: 56px 20px 52px; }
+  .info-hero h1 { font-size: clamp(52px, 16vw, 100px); }
+  .info-content { padding: 52px 20px 64px; }
+  .location-layout { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  .map-block { min-height: 260px; }
+  .contact-lines a { gap: 16px; }
+  .contact-lines strong { min-width: 0; overflow-wrap: anywhere; text-align: right; }
+  .site-footer { padding-bottom: calc(88px + env(safe-area-inset-bottom)); }
 }
 @media (max-width: 380px) {
   .hero h1 { font-size: 24vw; }

@@ -89,7 +89,9 @@ export default function HomePage() {
       <footer className="site-footer"><Link className="footer-logo" href="/">Adakan Kafe</Link><span>{site.city} · Her gün güzel bir ara.</span><a className="credit" href={`mailto:${site.email}`}>Tasarım: Adakan Software</a></footer>
       <nav className="mobile-nav" aria-label="Hızlı gezinme">
  <a href="#menu">Menü</a>
+ <Link href="/hakkimizda">Hakkımızda</Link>
  <Link href="/konum">Konum</Link>
+ <Link href="/iletisim">İletişim</Link>
  <a href={`tel:+${site.phoneDigits}`}>Ara</a>
       </nav>
     </main>

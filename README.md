@@ -41,6 +41,6 @@ GitHub Actions, `main` gönderimlerinde ve pull request açıldığında aynı k
 
 26 ürünün fiyatları ve her gün 08.00–23.00 çalışma saatleri örnek vitrin verileridir; gerçek bir işletmenin fiyat veya saat taahhüdü değildir. İstanbul/Kadıköy, sayfada “Örnek konum” olarak belirtilir; harita bağlantısı bir kafe adresi yerine bu bölgeyi açar. Gerçek işletmeye uyarlanırken `address`, `city`, `mapQuery`, `hours` ve menü fiyatları birlikte güncellenmelidir.
 
-UI değişikliği kapsam dışıdır. Alt sayfalardaki gezinme renk kalıtımı, mobil gezinme eksikleri ve başlıklardaki çift nokta mevcut tasarımda korunmuştur.
+Görsel kimlik korunur: renk paleti, yazı tipi, ana sayfa kompozisyonu ve fiş tasarımı değişmez. Alt sayfa gezinme kontrastı, mobil konum düzeni ve başlıklardaki çift nokta düzeltilmiştir. Mobil gezinme tüm sayfalara ve telefon bağlantısına erişim sağlar. 320, 390 ve 768 piksel genişliklerde yatay taşma; masaüstü ve mobilde gezinme kontrastı otomatik testlerle denetlenir.
 
 Telefon, WhatsApp ve Instagram bağlantılarının doğru URL üretmesi doğrulanmıştır. Hesap sahipliği, mesaj teslimi ve telefonun yanıt vermesi doğrulanmamıştır.
