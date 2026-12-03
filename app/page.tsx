@@ -2,6 +2,7 @@
 
 import Link from 'next/link'
 import { useState } from 'react'
+import { FooterDesignCredit } from '../components/footer-design-credit'
 import { categories, site } from '../content/site'
 import type { MenuCategory } from '../content/site'
 import { dayFlow, menu } from '../data/menu'
@@ -86,7 +87,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <footer className="site-footer"><Link className="footer-logo" href="/">Adakan Kafe</Link><span>{site.city} · Her gün güzel bir ara.</span><a className="credit" href={`mailto:${site.email}`}>Tasarım: Adakan Software</a></footer>
+      <footer className="site-footer"><Link className="footer-logo" href="/">Adakan Kafe</Link><span>{site.city} · Her gün güzel bir ara.</span><FooterDesignCredit /></footer>
       <nav className="mobile-nav" aria-label="Hızlı gezinme">
  <a href="#menu">Menü</a>
  <Link href="/hakkimizda">Hakkımızda</Link>

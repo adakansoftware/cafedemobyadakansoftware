@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { site } from '../content/site'
+import { FooterDesignCredit } from './footer-design-credit'
 
 const nav = [
   { label: 'Menü', href: '/#menu' },
@@ -17,7 +18,7 @@ export function InfoPage({ title, kicker, children }: { title: string; kicker: s
     </header>
     <section className="info-hero"><p className="eyebrow">{kicker}</p><h1>{title}<span>.</span></h1><p className="info-lede">{site.tagline}</p></section>
     <div className="info-content">{children}</div>
-    <footer className="site-footer"><Link className="footer-logo" href="/">Adakan Kafe</Link><span>{site.city} · Her gün güzel bir ara.</span><a className="credit" href={`mailto:${site.email}`}>Tasarım: Adakan Software</a></footer>
+    <footer className="site-footer"><Link className="footer-logo" href="/">Adakan Kafe</Link><span>{site.city} · Her gün güzel bir ara.</span><FooterDesignCredit /></footer>
     <nav className="mobile-nav" aria-label="Hızlı gezinme"><Link href="/#menu">Menü</Link><Link href="/hakkimizda">Hakkımızda</Link><Link href="/konum">Konum</Link><Link href="/iletisim">İletişim</Link><a href={`tel:+${site.phoneDigits}`}>Ara</a></nav>
   </main>
 }

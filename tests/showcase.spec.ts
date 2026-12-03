@@ -36,7 +36,13 @@ test('contact links reach the supplied business channels', async ({ page }) => {
   expect(url.origin + url.pathname).toBe('https://wa.me/905399416521')
   expect(url.searchParams.get('text')).toContain('kafe web sitesi')
   await expect(page.locator('.contact-lines a').nth(2)).toHaveAttribute('href', 'https://instagram.com/adakansoftware')
-  await expect(page.getByRole('link', { name: 'Tasarım: Adakan Software' })).toHaveAttribute('href', 'mailto:info@adakansoftware.com')
+  const credit = page.getByRole('link', { name: 'Adakan Software', exact: true })
+  await expect(credit).toHaveAttribute('href', 'https://www.adakansoftware.com')
+  await expect(credit).toHaveAttribute('target', '_blank')
+  await expect(credit).toHaveAttribute('rel', 'noopener noreferrer')
+  await page.evaluate(() => document.fonts.ready)
+  await expect(credit).toHaveCSS('font-family', /SF Pro Display Credit/)
+  expect(await page.evaluate(() => document.fonts.check('13px "SF Pro Display Credit"'))).toBe(true)
 })
 
 test('location opens the representative district without placeholder text', async ({ page }) => {

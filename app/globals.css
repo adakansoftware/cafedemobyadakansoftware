@@ -1,5 +1,20 @@
 @import 'tailwindcss';
 
+@font-face {
+  font-family: "SF Pro Display Credit";
+  src: url("/sf-pro-display-credit.woff") format("woff");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+.footer-design-credit {
+  font-family: "SF Pro Display Credit", var(--font-bricolage), sans-serif;
+}
+
+.footer-design-credit a { color: #fff; }
+.footer-design-credit a:hover { color: #8db4cd; }
+
 :root {
   --tomato: #f04432;
   --green: #173f31;

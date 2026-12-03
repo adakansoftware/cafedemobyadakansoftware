@@ -41,7 +41,7 @@ Analytics varsayılan olarak kapalıdır. Vercel projesinde Web Analytics etkinl
 - `content/site.ts`: işletme metinleri, telefon, e-posta ve Instagram hesabı.
 - `data/menu.ts`: ürünler, kategoriler ve fiyatlar.
 - Telefon bağlantıları uluslararası biçimdedir; WhatsApp numarası yalnızca rakamlardan oluşur.
-- Mevcut altbilgideki Adakan Software imzası e-posta istemcisini açar. Sunucu üzerinden e-posta gönderimi yapmaz.
+- Altbilgideki “Designed by Adakan Software” imzası, yerel SF Pro Display Credit fontunu kullanır ve `https://www.adakansoftware.com` adresini yeni sekmede açar.
 
 ## Vitrin verileri
 
