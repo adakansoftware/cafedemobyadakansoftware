@@ -1,11 +1,8 @@
-'use client'
-
 import Link from 'next/link'
-import { useState } from 'react'
 import { FooterDesignCredit } from '../components/footer-design-credit'
-import { categories, site } from '../content/site'
-import type { MenuCategory } from '../content/site'
-import { dayFlow, menu } from '../data/menu'
+import { site } from '../content/site'
+import { dayFlow } from '../data/menu'
+import { MenuFilter } from '../components/menu-filter'
 
 const links = [
   { label: 'Menü', href: '/#menu' },
@@ -15,9 +12,6 @@ const links = [
 ]
 
 export default function HomePage() {
-  const [activeCategory, setActiveCategory] = useState<MenuCategory>('Hepsi')
-  const visibleItems = activeCategory === 'Hepsi' ? menu : menu.filter((item) => item.category === activeCategory)
-
   return (
     <main>
       <header className="site-header">
@@ -43,19 +37,7 @@ export default function HomePage() {
           <div><p className="eyebrow">BUGÜN NE ALIRSIN?</p><h2 id="menu-title">Menü<span>.</span></h2></div>
           <p className="section-aside">Günün her saatine<br />eşlik edecek bir şeyler.</p>
         </div>
-        <div className="category-bar" aria-label="Menü kategorileri">
-          {categories.map((category) => (
-            <button key={category} type="button" className={activeCategory === category ? 'category-chip active' : 'category-chip'} onClick={() => setActiveCategory(category)} aria-pressed={activeCategory === category}>{category}</button>
-          ))}
-        </div>
-        <div className="menu-list" aria-live="polite">
-          {visibleItems.map((item) => (
-            <article className="menu-item" key={item.name}>
-              <div className="item-top"><h3>{item.name}</h3><span className="leader" aria-hidden="true" /><span className="price">{item.price}</span></div>
-              <p>{item.description}</p>
-            </article>
-          ))}
-        </div>
+        <MenuFilter />
         <p className="menu-note">Alerjen bilgisi ve günün seçenekleri için bize sorabilirsin.</p>
       </section>
 

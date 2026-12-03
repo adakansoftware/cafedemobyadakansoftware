@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test'
+import { expect, test } from './fixtures'
 
 test('information page navigation remains readable on its paper background', async ({ page }, testInfo) => {
   for (const route of ['/hakkimizda', '/konum', '/iletisim']) {

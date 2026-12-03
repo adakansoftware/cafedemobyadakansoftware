@@ -32,12 +32,23 @@ pnpm check
 
 GitHub Actions, `main` gönderimlerinde ve pull request açıldığında aynı kontrolleri ve `pnpm audit` bağımlılık taramasını Linux üzerinde çalıştırır. Tarama, kayıt servisinin o anda bildiği güvenlik duyurularını kapsar; erişim hataları başarı sayılmaz.
 
+Etkileşim testleri, Enter/Space ile kategori seçimini, odağın korunmasını, tek aktif kategori durumunu ve kategori düğmelerinin sonuç listesiyle erişilebilirlik ilişkisini denetler. JavaScript kapalıyken bütün menünün ve iletişim sayfasına gezinmenin erişilebilir kaldığı da test edilir. Ortak test fixture'ı, tüm sayfa etkileşim ve düzen testlerinde konsol hatalarını ve yakalanmamış JavaScript hatalarını başarısızlık sayar.
+
+## Güvenlik kontrolleri
+
+`next.config.mjs`, sayfa ve statik dosya yanıtlarına MIME sniffing, referrer ve cihaz izinleri için güvenlik başlıkları ekler. CSP ve `X-Frame-Options`, başka origin üzerindeki sitelerin vitrini iframe içinde göstermesini engeller; aynı origin içindeki gömme korunur. Başka bir domain üzerinde iframe vitrini kullanılacaksa bu politika bilinçli olarak uyarlanmalıdır.
+
+CSP, `frame-ancestors`, `object-src`, `base-uri` ve `form-action` ile sınırlıdır; tam bir script/XSS politikası değildir. Next.js inline hydration kodunu engellememek ve statik üretimi korumak için `script-src` kısıtlaması eklenmemiştir. HTTPS yönlendirmesi ve HSTS, canlı alan adı ve barındırma katmanında ayrıca doğrulanmalıdır.
+
+Tarayıcı testleri tüm sayfalarda, 404 yanıtında ve örnek statik dosyada başlıkları; hassas proje dosyası URL'lerinde 404 yanıtını denetler. CI eylemleri tam commit SHA ile sabitlenir; checkout kimlik bilgisini Git yapılandırmasında saklamaz. SHA güncellemeleri upstream sürümle birlikte gözden geçirilmelidir.
+
 ## Analytics
 
 Analytics varsayılan olarak kapalıdır. Vercel projesinde Web Analytics etkinleştirildikten sonra `ENABLE_VERCEL_ANALYTICS=true` ortam değişkeniyle yeniden derleme yapılmalıdır. Yerel veya Vercel dışındaki kurulumlarda kapalı tutulur; böylece bulunmayan `/_vercel/insights/script.js` dosyasına istek gönderilmez. Örnek ayar `.env.example` içindedir; gerçek `.env` dosyaları Git'e alınmaz.
 
 ## İçerik yönetimi
 
+- Ana sayfanın statik bölümleri Server Component olarak üretilir. Kategori seçimi ve ürün listesi `components/menu-filter.tsx` içindeki Client Component ile yönetilir; filtre değişiklikleri yalnızca bu bileşeni yeniden render eder.
 - `content/site.ts`: işletme metinleri, telefon, e-posta ve Instagram hesabı.
 - `data/menu.ts`: ürünler, kategoriler ve fiyatlar.
 - Telefon bağlantıları uluslararası biçimdedir; WhatsApp numarası yalnızca rakamlardan oluşur.

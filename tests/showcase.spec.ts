@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test'
+import { expect, test } from './fixtures'
 
 test('menu categories filter products and restore the complete menu', async ({ page }) => {
   await page.goto('/')
@@ -54,11 +54,6 @@ test('location opens the representative district without placeholder text', asyn
 })
 
 test('all routes load and the menu link returns to the menu', async ({ page }, testInfo) => {
-  const errors: string[] = []
-  page.on('pageerror', (error) => errors.push(error.message))
-  page.on('console', (message) => {
-    if (message.type() === 'error') errors.push(message.text())
-  })
   for (const route of ['/', '/hakkimizda', '/konum', '/iletisim']) {
     const response = await page.goto(route)
     expect(response?.status()).toBe(200)
@@ -70,5 +65,4 @@ test('all routes load and the menu link returns to the menu', async ({ page }, t
   await navigation.getByRole('link', { name: 'Menü', exact: true }).click()
   await expect(page).toHaveURL(/\/#menu$/)
   await expect(page.locator('#menu')).toBeInViewport()
-  expect(errors).toEqual([])
 })
