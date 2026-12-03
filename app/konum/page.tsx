@@ -1,5 +1,11 @@
 import { InfoPage } from '../../components/info-page'
+import type { Metadata } from 'next'
 import { site } from '../../content/site'
+
+export const metadata: Metadata = {
+  title: 'Konum | Adakan Kafe',
+  description: 'Adakan Kafe adresi, çalışma saatleri ve yol tarifi.',
+}
 
 export default function LocationPage() {
   const query = encodeURIComponent(`${site.address}, ${site.city}`)
