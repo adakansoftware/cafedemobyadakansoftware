@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { useState } from 'react'
 import { categories, site } from '../content/site'
+import type { MenuCategory } from '../content/site'
 import { dayFlow, menu } from '../data/menu'
 
 const links = [
@@ -13,7 +14,7 @@ const links = [
 ]
 
 export default function HomePage() {
-  const [activeCategory, setActiveCategory] = useState<string>('Hepsi')
+  const [activeCategory, setActiveCategory] = useState<MenuCategory>('Hepsi')
   const visibleItems = activeCategory === 'Hepsi' ? menu : menu.filter((item) => item.category === activeCategory)
 
   return (

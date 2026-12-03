@@ -8,6 +8,6 @@ export const metadata: Metadata = {
 }
 
 export default function LocationPage() {
-  const query = encodeURIComponent(`${site.address}, ${site.city}`)
+  const query = encodeURIComponent(site.mapQuery)
   return <InfoPage title="Buradayız." kicker="KONUM"><div className="location-layout"><div className="location-address"><p className="eyebrow">ADAKAN KAFE · {site.city}</p><p className="address-large">{site.address}<br />{site.city}</p><div className="hours-line"><span>Çalışma saatleri</span><strong>{site.hours}</strong></div><a className="open-menu" href={`https://maps.google.com/?q=${query}`} target="_blank" rel="noreferrer">Haritada aç <span aria-hidden="true">↗</span></a></div><div className="map-block" aria-label="Harita bağlantısı"><span className="map-cross" aria-hidden="true">+</span><span className="map-caption">Yolun buraya düşsün.</span><span className="map-dot" aria-hidden="true" /></div></div></InfoPage>
 }
