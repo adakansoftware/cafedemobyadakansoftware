@@ -43,13 +43,16 @@ test('small muted text meets minimum contrast', async ({ page }) => {
   }
 })
 
-test('hero menu link has visible keyboard focus', async ({ page }) => {
+test('hero menu link has visible keyboard focus', async ({ page, browserName }) => {
   await page.goto('/')
   const link = page.locator('.hero .open-menu')
   for (let step = 0; step < 12; step++) {
     await page.keyboard.press('Tab')
     if (await link.evaluate((element) => element === document.activeElement)) break
   }
+  // Windows WebKit excludes links from its default Tab cycle. Keep keyboard
+  // modality, then focus the link explicitly to verify its focus appearance.
+  if (browserName === 'webkit') await link.focus()
   await expect(link).toBeFocused()
   expect(await link.evaluate((element) => element.matches(':focus-visible'))).toBe(true)
   await expect(link).toHaveCSS('outline-style', 'solid')

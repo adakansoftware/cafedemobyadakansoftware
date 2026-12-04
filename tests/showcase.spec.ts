@@ -53,16 +53,16 @@ test('location opens the representative district without placeholder text', asyn
   await expect(page.locator('.hours-line strong')).not.toHaveText('[saat]')
 })
 
-test('all routes load and the menu link returns to the menu', async ({ page }, testInfo) => {
-  for (const route of ['/', '/hakkimizda', '/konum', '/iletisim']) {
+for (const route of ['/', '/hakkimizda', '/konum', '/iletisim']) {
+  test(`${route} loads and its menu link returns to the menu`, async ({ page }, testInfo) => {
     const response = await page.goto(route)
     expect(response?.status()).toBe(200)
     await expect(page.locator('h1')).toBeVisible()
-  }
-  const navigation = page.getByRole('navigation', {
-    name: testInfo.project.name === 'mobile' ? 'Hızlı gezinme' : 'Ana gezinme',
+    const navigation = page.getByRole('navigation', {
+      name: testInfo.project.use.isMobile ? 'Hızlı gezinme' : 'Ana gezinme',
+    })
+    await navigation.getByRole('link', { name: 'Menü', exact: true }).click()
+    await expect(page).toHaveURL(/\/#menu$/)
+    await expect(page.locator('#menu')).toBeInViewport()
   })
-  await navigation.getByRole('link', { name: 'Menü', exact: true }).click()
-  await expect(page).toHaveURL(/\/#menu$/)
-  await expect(page.locator('#menu')).toBeInViewport()
-})
+}

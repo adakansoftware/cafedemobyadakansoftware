@@ -40,7 +40,7 @@ test.describe('without JavaScript', () => {
     await expect(page.locator('#menu article')).toHaveCount(26)
     await expect(page.locator('#menu article').first()).toContainText('Espresso')
     const navigation = page.getByRole('navigation', {
-      name: testInfo.project.name === 'mobile' ? 'Hızlı gezinme' : 'Ana gezinme',
+      name: testInfo.project.use.isMobile ? 'Hızlı gezinme' : 'Ana gezinme',
     })
     await navigation.getByRole('link', { name: 'İletişim', exact: true }).click()
     await expect(page).toHaveURL(/\/iletisim$/)

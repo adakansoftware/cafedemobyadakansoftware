@@ -1,9 +1,9 @@
 import { expect, test } from './fixtures'
 
-test('information page navigation remains readable on its paper background', async ({ page }, testInfo) => {
-  for (const route of ['/hakkimizda', '/konum', '/iletisim']) {
+for (const route of ['/hakkimizda', '/konum', '/iletisim']) {
+  test(`${route} navigation remains readable on its paper background`, async ({ page }, testInfo) => {
     await page.goto(route)
-    const selector = testInfo.project.name === 'mobile' ? '.mobile-nav' : '.site-header'
+    const selector = testInfo.project.use.isMobile ? '.mobile-nav' : '.site-header'
     const contrast = await page.locator(selector).evaluate((element) => {
       const style = getComputedStyle(element)
       const luminance = (color: string) => {
@@ -18,20 +18,20 @@ test('information page navigation remains readable on its paper background', asy
       return (Math.max(text, background) + 0.05) / (Math.min(text, background) + 0.05)
     })
     expect(contrast, `${route} navigation contrast`).toBeGreaterThanOrEqual(4.5)
-  }
-})
+  })
+}
 
-test('pages fit narrow phones and tablets without horizontal overflow', async ({ page }) => {
-  for (const width of [320, 390, 768]) {
-    await page.setViewportSize({ width, height: 900 })
-    for (const route of ['/', '/hakkimizda', '/konum', '/iletisim']) {
-      await page.goto(route)
-      await page.evaluate(() => document.fonts.ready)
+for (const route of ['/', '/hakkimizda', '/konum', '/iletisim']) {
+  test(`${route} fits narrow phones and tablets without horizontal overflow`, async ({ page }) => {
+    await page.goto(route)
+    await page.evaluate(() => document.fonts.ready)
+    for (const width of [320, 390, 700, 701, 768]) {
+      await page.setViewportSize({ width, height: 900 })
       const dimensions = await page.evaluate(() => ({ width: innerWidth, scroll: document.documentElement.scrollWidth }))
       expect(dimensions.scroll, `${route} at ${width}px`).toBeLessThanOrEqual(width)
     }
-  }
-})
+  })
+}
 
 test('mobile navigation exposes every information page', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 800 })
