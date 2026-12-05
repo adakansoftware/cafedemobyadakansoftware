@@ -32,3 +32,28 @@ test('validation failure permits corrections; uncertain server errors retain ori
   await assert.rejects(submit.send('/api/reservations', { name: 'Changed' }))
   assert.equal(submit.pending, true)
 })
+
+test('stalled requests time out while retaining the original request for retry', { timeout: 1000 }, async () => {
+  const bodies: string[] = []
+  const submission = createSubmission(async (_url, init) => {
+    bodies.push(String(init?.body))
+    if (bodies.length > 1) return Response.json({ id: 'saved', totalKurus: 100 })
+    return new Promise<Response>((_resolve, reject) => {
+      init?.signal?.addEventListener('abort', () => reject(new Error('aborted')), { once: true })
+    })
+  }, 20)
+  await assert.rejects(submission.send('/api/orders', { expectedTotalKurus: 100 }))
+  assert.equal(submission.pending, true)
+  await submission.send('/api/orders', { expectedTotalKurus: 200 })
+  assert.equal(bodies[0], bodies[1])
+})
+
+test('incomplete success receipts remain uncertain and cannot display an invalid order total', async () => {
+  for (const receipt of [{ id: '' }, { id: 'saved' }, { id: 'saved', totalKurus: -1 }, { id: 'saved', totalKurus: 1.5 }]) {
+    const submission = createSubmission(async () => Response.json(receipt))
+    await assert.rejects(submission.send('/api/orders', { expectedTotalKurus: 100 }))
+    assert.equal(submission.pending, true)
+  }
+  const reservation = createSubmission(async () => Response.json({ id: 'saved' }))
+  assert.equal((await reservation.send('/api/reservations', {})).id, 'saved')
+})

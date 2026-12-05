@@ -67,7 +67,7 @@ Yayına geçmeden gerçek işletme hesabını Neon Auth üzerinden oluşturun, e
 
 ### İş kuralları ve sınırlar
 
-Siparişler teslim alma talebidir; otomatik kabul edilmez. Fiyatlar integer kuruş olarak DB'den hesaplanır, ürün adı ve fiyatı sipariş satırına kopyalanır. Aynı idempotency anahtarı aynı talebi tekrar oluşturmaz; farklı içerikle kullanılırsa 409 döner. Bağlantı kesintisi veya belirsiz sunucu hatasında form ilk gönderimin içeriğini ve anahtarını korur; sonuç doğrulanana kadar alanlar kilitlenir, aynı gönderim yeniden denenebilir. Kesin istemci reddinde alanlar yeniden düzenlenebilir. Menü ve durum güncellemeleri eski sürümle gönderilirse 409 döner. Yönetici işlemleri audit kaydına yazılır.
+Siparişler teslim alma talebidir; otomatik kabul edilmez. Fiyatlar integer kuruş olarak DB'den hesaplanır, ürün adı ve fiyatı sipariş satırına kopyalanır. Aynı idempotency anahtarı aynı talebi tekrar oluşturmaz; farklı içerikle kullanılırsa 409 döner. Gönderimler 30 saniyede zaman aşımına uğrar. Bağlantı kesintisi, zaman aşımı veya belirsiz sunucu hatasında form ilk gönderimin içeriğini ve anahtarını korur; sonuç doğrulanana kadar alanlar kilitlenir, aynı gönderim yeniden denenebilir. Kesin istemci reddinde alanlar yeniden düzenlenebilir. Menü ve durum güncellemeleri eski sürümle gönderilirse 409 döner. Yönetici işlemleri audit kaydına yazılır.
 
 Rezervasyonlar önce bekler. En az 1 saat, en fazla 90 gün ileri; İstanbul saatine göre 08.00–21.30 arası yarım saatlik başlangıçlar kabul edilir. Her rezervasyon 90 dakika sayılır. `RESERVATION_CAPACITY` varsayılan 40 kişidir; gerçek kapasiteyle değiştirin. Eşzamanlı onaylar transaction kilidiyle kapasiteyi aşamaz. SMS/e-posta bildirimi bağlı değildir; panel kontrolü ve müşteriyle iletişim işletmeye aittir.
 
