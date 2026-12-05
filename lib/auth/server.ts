@@ -4,6 +4,7 @@ import { HttpError } from '../cafe/http'
 
 let instance: ReturnType<typeof createNeonAuth> | undefined
 export function authServer() {
+  if (process.env.CAFE_DATA_MODE === 'fixture') throw new HttpError(503, 'Demo görünümünde giriş servisi kapalı.')
   const baseUrl = process.env.NEON_AUTH_BASE_URL
   const secret = process.env.NEON_AUTH_COOKIE_SECRET
   if (!baseUrl || !secret || secret.length < 32) throw new HttpError(503, 'Giriş servisi yapılandırılmamış.')

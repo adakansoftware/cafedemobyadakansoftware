@@ -49,7 +49,7 @@ Tarayıcı testleri tüm sayfalarda, 404 yanıtında ve örnek statik dosyada ba
 
 Node.js 24 ve pnpm 11.25.0 gereklidir. `.env.example` açıklamalarını izleyin; gerçek kimlik bilgilerini yalnız `.env.local` içinde tutun.
 
-- `CAFE_DATA_MODE=fixture`: DB gerektirmeyen örnek menü. Sipariş, rezervasyon ve yönetim yazma işlemleri kapalıdır. `pnpm check` bu modu kullanır; unit testlerini de çalıştırır.
+- `CAFE_DATA_MODE=fixture`: DB gerektirmeyen örnek menü. Sipariş, rezervasyon ve yönetim yazma işlemleri kapalıdır. Giriş API yanıtı da 503 olur; fixture modunda Neon Auth çağrılmaz. `pnpm check` bu modu kullanır; unit testlerini de çalıştırır.
 - `CAFE_DATA_MODE=live`: `DATABASE_URL` (pooled), `DATABASE_URL_UNPOOLED` (direct), `NEON_AUTH_BASE_URL`, en az 32 karakterli `NEON_AUTH_COOKIE_SECRET`, güçlü `RATE_LIMIT_SECRET` ve `ADMIN_USER_IDS` gerekir. DB hatası örnek menüyle gizlenmez.
 - `pnpm db:migrate`: sürümlü Drizzle migration dosyalarını direct bağlantı üzerinden uygular. Önce yedek/Neon branch oluşturun; üretimde şemayı `push` ile değiştirmeyin.
 - `pnpm db:seed`: eksik örnek kategorileri ve ürünleri ekler; mevcut fiyatları değiştirmez. Sonraki fiyat değişiklikleri panelden yapılır.

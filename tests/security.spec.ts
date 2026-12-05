@@ -23,3 +23,14 @@ test('private project files cannot be downloaded', async ({ request }) => {
     expect(response.status(), path).toBe(404)
   }
 })
+
+test('fixture mode keeps authentication disconnected from the hosted service', async ({ request }) => {
+  const session = await request.get('/api/auth/get-session')
+  expect(session.status()).toBe(503)
+  expect(session.headers()['cache-control']).toBe('no-store')
+  for (const method of ['POST', 'PUT', 'PATCH', 'DELETE']) {
+    const response = await request.fetch('/api/auth/sign-in/email', { method, data: {} })
+    expect(response.status()).toBe(503)
+    expect(await response.json()).toEqual({ error: 'Demo görünümünde giriş servisi kapalı.' })
+  }
+})
