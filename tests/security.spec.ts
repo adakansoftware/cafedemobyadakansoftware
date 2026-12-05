@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test'
 
 test('pages, missing routes and public assets send security headers', async ({ request }) => {
-  for (const path of ['/', '/hakkimizda', '/konum', '/iletisim', '/missing-security-check', '/icon.svg']) {
+  for (const path of ['/', '/menu', '/hakkimizda', '/konum', '/iletisim', '/missing-security-check', '/icon.svg']) {
     const response = await request.get(path)
     expect(response.status()).toBe(path === '/missing-security-check' ? 404 : 200)
     const headers = response.headers()

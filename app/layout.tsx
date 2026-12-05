@@ -6,7 +6,7 @@ import './globals.css'
 const bricolage = Bricolage_Grotesque({ subsets: ['latin', 'latin-ext'], variable: '--font-bricolage', display: 'swap' })
 
 export const metadata: Metadata = {
-  title: 'Adakan Kafe — Menü',
+  title: 'Adakan Kafe — Güzel bir ara',
   description: 'Adakan Kafe menüsü, günün akışı ve ziyaret bilgileri.',
 }
 

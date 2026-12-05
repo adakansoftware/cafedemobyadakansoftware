@@ -32,9 +32,10 @@ async function contrastAgainstBackground(locator: Locator, outline = false) {
   }, outline)
 }
 
-test('small muted text meets minimum contrast', async ({ page }) => {
-  await page.goto('/')
-  for (const selector of ['.menu-item > p', '.menu-note', '.section-aside', '.receipt-row span:first-child']) {
+for (const [route, selectors] of [['/menu', ['.menu-item > p', '.menu-note']], ['/', ['.receipt-row span:first-child']]] as const) {
+test(`${route} small muted text meets minimum contrast`, async ({ page }) => {
+  await page.goto(route)
+  for (const selector of selectors) {
     const elements = page.locator(selector)
     expect(await elements.count(), selector).toBeGreaterThan(0)
     for (const element of await elements.all()) {
@@ -42,6 +43,7 @@ test('small muted text meets minimum contrast', async ({ page }) => {
     }
   }
 })
+}
 
 test('hero menu link has visible keyboard focus', async ({ page, browserName }) => {
   await page.goto('/')

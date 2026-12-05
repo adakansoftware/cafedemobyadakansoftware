@@ -1,5 +1,12 @@
 pmOnFail: ignore
 
+allowBuilds:
+  esbuild: true
+
+overrides:
+  '@better-fetch/fetch': 1.3.3
+  'esbuild@<0.25.0': 0.25.12
+
 minimumReleaseAgeExclude:
   - '@next/*'
   - next

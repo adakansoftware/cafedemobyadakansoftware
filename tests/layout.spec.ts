@@ -21,7 +21,7 @@ for (const route of ['/hakkimizda', '/konum', '/iletisim']) {
   })
 }
 
-for (const route of ['/', '/hakkimizda', '/konum', '/iletisim']) {
+for (const route of ['/', '/menu', '/hakkimizda', '/konum', '/iletisim']) {
   test(`${route} fits narrow phones and tablets without horizontal overflow`, async ({ page }) => {
     await page.goto(route)
     await page.evaluate(() => document.fonts.ready)

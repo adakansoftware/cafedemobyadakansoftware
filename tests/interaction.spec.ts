@@ -1,7 +1,7 @@
 import { expect, test } from './fixtures'
 
 test('category controls expose their group and associated results', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/menu')
   const group = page.getByRole('group', { name: 'Menü kategorileri' })
   await expect(group).toBeVisible()
   const buttons = group.getByRole('button')
@@ -14,7 +14,7 @@ test('category controls expose their group and associated results', async ({ pag
 })
 
 test('keyboard filtering preserves focus and a single active category', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/menu')
   const all = page.getByRole('button', { name: 'Hepsi', exact: true })
   const coffee = page.getByRole('button', { name: 'Sıcak kahveler', exact: true })
   await all.focus()
@@ -36,7 +36,7 @@ test.describe('without JavaScript', () => {
   test.use({ javaScriptEnabled: false })
 
   test('menu and contact information remain available', async ({ page }, testInfo) => {
-    await page.goto('/')
+    await page.goto('/menu')
     await expect(page.locator('#menu article')).toHaveCount(26)
     await expect(page.locator('#menu article').first()).toContainText('Espresso')
     const navigation = page.getByRole('navigation', {

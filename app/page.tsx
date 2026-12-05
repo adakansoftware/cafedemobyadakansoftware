@@ -2,10 +2,10 @@ import Link from 'next/link'
 import { FooterDesignCredit } from '../components/footer-design-credit'
 import { site } from '../content/site'
 import { dayFlow } from '../data/menu'
-import { MenuFilter } from '../components/menu-filter'
 
 const links = [
-  { label: 'Menü', href: '/#menu' },
+  { label: 'Ana sayfa', href: '/' },
+  { label: 'Menü', href: '/menu' },
   { label: 'Hakkımızda', href: '/hakkimizda' },
   { label: 'Konum', href: '/konum' },
   { label: 'İletişim', href: '/iletisim' },
@@ -27,18 +27,9 @@ export default function HomePage() {
         <h1 id="hero-title">GÜZEL<br />BİR <span>ARA.</span></h1>
         <div className="hero-bottom">
           <p>{site.tagline}</p>
-          <a className="open-menu" href="#menu">Menüyü aç <span aria-hidden="true">↘</span></a>
+          <a className="open-menu" href="/menu">Menüyü aç <span aria-hidden="true">↘</span></a>
         </div>
         <div className="hero-stamp" aria-hidden="true">KAHVE<br />SOFRA<br />MUHABBET</div>
-      </section>
-
-      <section className="menu-section" id="menu" aria-labelledby="menu-title">
-        <div className="section-heading">
-          <div><p className="eyebrow">BUGÜN NE ALIRSIN?</p><h2 id="menu-title">Menü<span>.</span></h2></div>
-          <p className="section-aside">Günün her saatine<br />eşlik edecek bir şeyler.</p>
-        </div>
-        <MenuFilter />
-        <p className="menu-note">Alerjen bilgisi ve günün seçenekleri için bize sorabilirsin.</p>
       </section>
 
       <section className="flow-section" aria-labelledby="flow-title">
@@ -71,7 +62,8 @@ export default function HomePage() {
 
       <footer className="site-footer"><Link className="footer-logo" href="/">Adakan Kafe</Link><span>{site.city} · Her gün güzel bir ara.</span><FooterDesignCredit /></footer>
       <nav className="mobile-nav" aria-label="Hızlı gezinme">
- <a href="#menu">Menü</a>
+ <Link href="/">Ana sayfa</Link>
+ <a href="/menu">Menü</a>
  <Link href="/hakkimizda">Hakkımızda</Link>
  <Link href="/konum">Konum</Link>
  <Link href="/iletisim">İletişim</Link>

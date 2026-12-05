@@ -1,12 +1,10 @@
 'use client'
 
 import { useState } from 'react'
-import { categories } from '../content/site'
-import type { MenuCategory } from '../content/site'
-import { menu } from '../data/menu'
+import type { PublicMenu } from '../lib/cafe/validation'
 
-export function MenuFilter() {
-  const [activeCategory, setActiveCategory] = useState<MenuCategory>('Hepsi')
+export function MenuFilter({ categories, items: menu }: PublicMenu) {
+  const [activeCategory, setActiveCategory] = useState('Hepsi')
   const visibleItems = activeCategory === 'Hepsi' ? menu : menu.filter((item) => item.category === activeCategory)
 
   return (
@@ -18,7 +16,7 @@ export function MenuFilter() {
       </div>
       <div className="menu-list" id="menu-results" aria-live="polite">
         {visibleItems.map((item) => (
-          <article className="menu-item" key={item.name}>
+          <article className="menu-item" key={item.id}>
             <div className="item-top"><h3>{item.name}</h3><span className="leader" aria-hidden="true" /><span className="price">{item.price}</span></div>
             <p>{item.description}</p>
           </article>

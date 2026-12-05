@@ -1,7 +1,7 @@
 import { expect, test } from './fixtures'
 
 test('menu categories filter products and restore the complete menu', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/menu')
   const items = page.locator('#menu article')
   await expect(items).toHaveCount(26)
   for (const [category, count, product] of [
@@ -22,7 +22,7 @@ test('menu categories filter products and restore the complete menu', async ({ p
 })
 
 test('every menu item displays a positive lira price', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/menu')
   const prices = await page.locator('#menu .price').allTextContents()
   expect(prices).toHaveLength(26)
   for (const price of prices) expect(price).toMatch(/^[1-9]\d* ₺$/)
@@ -53,7 +53,7 @@ test('location opens the representative district without placeholder text', asyn
   await expect(page.locator('.hours-line strong')).not.toHaveText('[saat]')
 })
 
-for (const route of ['/', '/hakkimizda', '/konum', '/iletisim']) {
+for (const route of ['/', '/menu', '/hakkimizda', '/konum', '/iletisim']) {
   test(`${route} loads and its menu link returns to the menu`, async ({ page }, testInfo) => {
     const response = await page.goto(route)
     expect(response?.status()).toBe(200)
@@ -62,7 +62,20 @@ for (const route of ['/', '/hakkimizda', '/konum', '/iletisim']) {
       name: testInfo.project.use.isMobile ? 'Hızlı gezinme' : 'Ana gezinme',
     })
     await navigation.getByRole('link', { name: 'Menü', exact: true }).click()
-    await expect(page).toHaveURL(/\/#menu$/)
+    await expect(page).toHaveURL(/\/menu$/)
     await expect(page.locator('#menu')).toBeInViewport()
   })
 }
+
+test('home and menu are separate pages with return navigation', async ({ page }, testInfo) => {
+  await page.goto('/')
+  await expect(page.locator('.hero')).toBeVisible()
+  await expect(page.locator('#menu')).toHaveCount(0)
+  await page.getByRole('link', { name: 'Menüyü aç' }).click()
+  await expect(page).toHaveURL(/\/menu$/)
+  await expect(page.locator('#menu article')).toHaveCount(26)
+  await expect(page.locator('.hero')).toHaveCount(0)
+  await page.getByRole('navigation', { name: testInfo.project.use.isMobile ? 'Hızlı gezinme' : 'Ana gezinme' }).getByRole('link', { name: 'Ana sayfa', exact: true }).click()
+  await expect(page).toHaveURL(/\/$/)
+  await expect(page.locator('.hero')).toBeVisible()
+})
